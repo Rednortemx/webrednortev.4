@@ -125,6 +125,16 @@ test('asocia el retrato de Amy a su única tarjeta sin crear perfil', async () =
   assert.deepEqual(jpegDimensions(data), { width: 1000, height: 1000 });
 });
 
+test('asocia el retrato de Adriana a su única tarjeta sin crear perfil', async () => {
+  const matches = advisors.filter((advisor) => advisor.name === 'Adriana Suarez');
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].photo, '/equipo/adriana-suarez.jpg');
+  assert.equal(matches[0].phone, '8120271977');
+  assert.equal(matches[0].profileSlug, undefined);
+  const data = await readFile(new URL('../public/equipo/adriana-suarez.jpg', import.meta.url));
+  assert.deepEqual(jpegDimensions(data), { width: 1000, height: 1000 });
+});
+
 test('sustituye el retrato de Thadeo en la tarjeta y en su perfil sin recortarlo', async () => {
   const thadeo = advisors.filter((advisor) => advisor.name === 'Thadeo Gómez');
   assert.equal(thadeo.length, 1);
