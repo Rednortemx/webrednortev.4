@@ -138,10 +138,12 @@ test('asocia el retrato de Adriana a su única tarjeta sin crear perfil', async 
 test('sustituye el retrato de Thadeo en la tarjeta y en su perfil sin recortarlo', async () => {
   const thadeo = advisors.filter((advisor) => advisor.name === 'Thadeo Gómez');
   assert.equal(thadeo.length, 1);
-  assert.equal(thadeo[0].photo, '/equipo/thadeo-gomez.jpg');
+  assert.equal(thadeo[0].photo, '/equipo/thadeo-gomez-chamarra.jpg');
   assert.equal(thadeo[0].profileSlug, 'thadeo-gomez');
-  const data = await readFile(new URL('../public/equipo/thadeo-gomez.jpg', import.meta.url));
+  const data = await readFile(new URL('../public/equipo/thadeo-gomez-chamarra.jpg', import.meta.url));
   assert.deepEqual(jpegDimensions(data), { width: 1000, height: 1000 });
+  const members = await readFile(new URL('../lib/teamMembers.js', import.meta.url), 'utf8');
+  assert.match(members, /slug: 'thadeo-gomez',[\s\S]*?photo: '\/equipo\/thadeo-gomez-chamarra\.jpg'/);
   const page = await readFile(new URL('../app/equipo/[slug]/page.jsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../app/globals.institutional.css', import.meta.url), 'utf8');
   assert.match(page, /member\.slug === 'thadeo-gomez' \? ' has-square-photo'/);
