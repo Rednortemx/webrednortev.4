@@ -33,6 +33,11 @@ test('Margil se presenta como asesor inmobiliario', () => {
   assert.equal(margil?.role, 'Asesor inmobiliario');
 });
 
+test('Chris se presenta como asesora inmobiliaria', () => {
+  const chris = advisors.find((advisor) => advisor.name === 'Chris de la Fuente');
+  assert.equal(chris?.role, 'Asesora inmobiliaria');
+});
+
 test('la página muestra directorio accesible y canaliza WhatsApp al asesor correspondiente', async () => {
   const page = await readFile(new URL('../app/equipo/page.jsx', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../app/globals.institutional.css', import.meta.url), 'utf8');
