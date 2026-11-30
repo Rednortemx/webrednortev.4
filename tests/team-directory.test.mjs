@@ -28,6 +28,11 @@ test('Thadeo reutiliza su fotografía, teléfono y perfil existente sin nuevas r
   assert.equal(getTeamMember('roque-avila').photo, '/equipo/roque-avila.jpg');
 });
 
+test('Margil se presenta como asesor inmobiliario', () => {
+  const margil = advisors.find((advisor) => advisor.name === 'Margil Moreno');
+  assert.equal(margil?.role, 'Asesor inmobiliario');
+});
+
 test('la página muestra directorio accesible y canaliza WhatsApp al asesor correspondiente', async () => {
   const page = await readFile(new URL('../app/equipo/page.jsx', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../app/globals.institutional.css', import.meta.url), 'utf8');
