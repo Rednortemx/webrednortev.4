@@ -5,6 +5,7 @@ import ExternalContentGate from '@/components/ExternalContentGate';
 import { SOCIAL_LINKS } from '@/lib/socialLinks';
 import { SITE_CONTACT } from '@/lib/siteConfig';
 import { socialMetadata } from '@/lib/socialPreviews';
+import styles from './contacto.module.css';
 
 export const metadata = {
   title: 'Contacto',
@@ -15,17 +16,18 @@ export const metadata = {
 
 export default function ContactoPage() {
   return (
-    <div className="page-content contact-page">
+    <main className={`page-content contact-page ${styles.page}`}>
       <Breadcrumb items={[{ label: 'Contacto' }]} />
       <div className="contacto-page">
         <section className="contact-institutional-hero">
           <div>
             <p className="section-label contact-label-light">HABLEMOS DE TU OPERACIÓN</p>
             <h1>Una conversación clara es el mejor primer paso.</h1>
-            <p>
+            <p className={styles.lead}>
               Cuéntanos qué necesitas y te orientaremos con el equipo y el siguiente paso más
               adecuado para tu operación en Monterrey o Nuevo León.
             </p>
+            <a className={styles.write} href="#escribenos">Ir al formulario</a>
           </div>
           <aside className="contact-response-card">
             <span>TIEMPO DE RESPUESTA</span>
@@ -37,7 +39,7 @@ export default function ContactoPage() {
 
         <div className="contact-section-intro">
           <p className="section-label">ESCRÍBENOS</p>
-          <h2>Estamos listos para conocer tu caso</h2>
+          <h2 id="escribenos" tabIndex={-1} className={styles.destination}>Estamos listos para conocer tu caso</h2>
           <p>Elige el motivo de tu consulta y comparte los datos que nos ayudarán a orientarte.</p>
         </div>
         <div className="contacto-grid">
@@ -45,15 +47,17 @@ export default function ContactoPage() {
           <div className="contacto-info">
             <div className="info-card">
               <p className="contact-card-kicker">CANALES DIRECTOS</p>
-              <h4>Información de contacto</h4>
-              <div className="info-item"><div className="info-icon"></div><div className="info-text"><span className="info-label">Teléfono</span><a href={SITE_CONTACT.phoneHref}>{SITE_CONTACT.phoneDisplay}</a></div></div>
-              <div className="info-item"><div className="info-icon"></div><div className="info-text"><span className="info-label">WhatsApp</span><WhatsAppGateButton style={{ color: 'var(--terracota)' }} source="Página de contacto">{SITE_CONTACT.phoneInternationalDisplay}</WhatsAppGateButton></div></div>
-              <div className="info-item"><div className="info-icon"></div><div className="info-text"><span className="info-label">Dirección</span>{SITE_CONTACT.address.full}</div></div>
-              <div className="info-item"><div className="info-icon"></div><div className="info-text"><span className="info-label">Horario</span>{SITE_CONTACT.hours.weekdays} h<br />{SITE_CONTACT.hours.saturday} h</div></div>
+              <h3 className={styles.cardTitle}>Información de contacto</h3>
+              <dl className={styles.channels}>
+                <div><dt>Teléfono</dt><dd><a href={SITE_CONTACT.phoneHref}>{SITE_CONTACT.phoneDisplay}</a></dd></div>
+                <div><dt>WhatsApp</dt><dd><WhatsAppGateButton source="Página de contacto">{SITE_CONTACT.phoneInternationalDisplay}</WhatsAppGateButton></dd></div>
+                <div><dt>Dirección</dt><dd>{SITE_CONTACT.address.full}</dd></div>
+                <div><dt>Horario</dt><dd>{SITE_CONTACT.hours.weekdays} h<br />{SITE_CONTACT.hours.saturday} h</dd></div>
+              </dl>
             </div>
             <div className="info-card">
               <p className="contact-card-kicker">NUESTRA SEDE</p>
-              <h4>Ubicación</h4>
+              <h3 className={styles.cardTitle}>Ubicación</h3>
               <div className="map-embed-frame">
                 <ExternalContentGate
                   provider="Google Maps"
@@ -68,7 +72,7 @@ export default function ContactoPage() {
             </div>
             <div className="info-card">
               <p className="contact-card-kicker">SIGUE LA CONVERSACIÓN</p>
-              <h4>Redes sociales</h4>
+              <h3 className={styles.cardTitle}>Redes sociales</h3>
               <div className="redes-row">
                 {SOCIAL_LINKS.map((network) => (
                   <a
@@ -88,6 +92,6 @@ export default function ContactoPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
