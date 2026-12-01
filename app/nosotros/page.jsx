@@ -9,7 +9,7 @@ import Directory from './Directory';
 import styles from './nosotros.module.css';
 
 export const metadata = {
-  title: 'Nosotros | Rednorte Inmobiliaria en Monterrey',
+  title: { absolute: 'Nosotros | Rednorte Inmobiliaria en Monterrey' },
   description:
     'Conoce la historia de Rednorte Inmobiliaria, empresa regiomontana fundada en 2018 para profesionalizar la asesoría inmobiliaria mediante preparación, procesos, análisis y tecnología.',
   alternates: {
@@ -286,7 +286,7 @@ export default function NosotrosPage() {
   const founder = { name, role, photo, profileSlug: slug };
   const portraits = [founder, coordinator, ...advisors].filter((person) => person.photo);
   return (
-    <div className="page-content about-page">
+    <main className="page-content about-page">
       <Breadcrumb items={[{ label: 'Nosotros' }]} />
 
       <script
@@ -344,8 +344,14 @@ export default function NosotrosPage() {
           </div>
         </div>
       </section>
+      <div className={styles.closing}>
+      <section aria-labelledby="nuestra-historia">
+        <div className={styles.shell}>
+          <h2 id="nuestra-historia" className={styles.closingTitle}>Nuestra historia</h2>
+          <p className={styles.closingText}>Rednorte nació en enero de 2018 en Calzada San Pedro con una idea: profesionalizar la asesoría inmobiliaria. Conoce cómo esa idea dio forma al equipo, a sus alianzas y a nuestra sede actual.</p>
+        </div>
       <details className={styles.more}>
-        <summary>Más sobre Rednorte: historia, alianzas y sede</summary>
+        <summary>Leer más sobre nuestra historia, alianzas y sede</summary>
       <section className="about-story">
         <div className="about-shell about-story-grid">
           <div className="about-story-heading">
@@ -570,29 +576,16 @@ export default function NosotrosPage() {
         </div>
       </section>
       </details>
-      <section className="about-final-cta">
-        <div className="about-shell about-final-card">
-          <div>
-            <p className="section-label about-label-light">SIGUIENTE PASO</p>
-            <h2>¿En qué podemos ayudarte?</h2>
-            <p>
-              Explora nuestros servicios, conoce las propiedades disponibles o habla con nuestro
-              equipo para identificar el siguiente paso adecuado para tu operación.
-            </p>
-          </div>
-          <div className="about-final-actions">
-            <Link className="about-btn about-btn-primary" href="/servicios">
-              Vender o rentar una propiedad
-            </Link>
-            <Link className="about-btn about-btn-secondary" href="/servicios/comprar-propiedad">
-              Comprar o invertir
-            </Link>
-            <Link className="about-inline-link about-inline-link-light" href="#equipo">
-              Conocer al equipo →
-            </Link>
-          </div>
-        </div>
       </section>
-    </div>
+      <section className={styles.shell + ' ' + styles.nextStep} aria-labelledby="siguiente-paso">
+            <h2 id="siguiente-paso" className={styles.closingTitle}>¿En qué podemos ayudarte?</h2>
+            <p className={styles.closingText}>Explora nuestros servicios o habla con un asesor sobre tu operación.</p>
+          <div className={styles.closingActions}>
+            <Link href="/servicios">Explorar servicios</Link>
+            <Link href="/contacto">Contactar a un asesor</Link>
+          </div>
+      </section>
+      </div>
+    </main>
   );
 }

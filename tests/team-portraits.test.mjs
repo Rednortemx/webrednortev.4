@@ -39,6 +39,14 @@ test('asocia cada retrato a una sola tarjeta sin crear perfiles', async () => {
   }
 });
 
+test('Mireya conserva su tarjeta y el encuadre aprobado de 1200 px', async () => {
+  const matches = advisors.filter((advisor) => advisor.name === 'Mireya Rodriguez');
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].photo, '/equipo/mireya-rodriguez.jpg');
+  const data = await readFile(new URL('../public' + matches[0].photo, import.meta.url));
+  assert.deepEqual(jpegDimensions(data), { width: 1200, height: 1200 });
+});
+
 test('asocia el retrato de Chris a su única tarjeta con el nombre público correcto', async () => {
   const matches = advisors.filter((advisor) => advisor.name === 'Chris de la Fuente');
   assert.equal(matches.length, 1);
