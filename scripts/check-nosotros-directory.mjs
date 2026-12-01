@@ -18,4 +18,11 @@ for (const person of advisors) {
 for (const tag of ['main', 'h1', 'footer']) {
   assert.equal((html.match(new RegExp('<' + tag + '\\b', 'g')) || []).length, 1, tag);
 }
+const closing = html.split('aria-labelledby="nuestra-historia"')[1] || '';
+assert.match(closing.split('<details')[0], /<h2[^>]*>Nuestra historia<\/h2>[\s\S]*Rednorte nació/);
+assert.match(closing, /<summary[^>]*>Leer más sobre nuestra historia, alianzas y sede<\/summary>/);
+const nextStep = closing.split('aria-labelledby="siguiente-paso"')[1]?.split('</section>')[0] || '';
+assert.match(nextStep, /href="\/servicios">Explorar servicios<\/a>/);
+assert.match(nextStep, /href="\/contacto">Contactar a un asesor<\/a>/);
+assert.equal((nextStep.match(/<a\b/g) || []).length, 2);
 console.log('Directorio inicial completo: %d asesores y %d retratos.', advisors.length, advisors.filter((p) => p.photo).length);

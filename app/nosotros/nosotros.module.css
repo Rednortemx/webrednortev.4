@@ -46,8 +46,17 @@
 .status:empty {margin:0}
 .moreButton {background:transparent;color:#803a20;border:1px solid #a5664a;margin-top:20px}
 .moreButton:hover {background:#f0e4da}
-.more {padding:24px 0;background:#f4efe9}
-.more>summary {width:min(1120px,90%);margin:auto;font-size:1.1rem}
+.closing {background:#fbf9f6;color:#29231f;padding-block:clamp(36px,5vw,72px)}
+.closingTitle {margin:0;color:inherit;font-size:clamp(1.8rem,3vw,2.75rem);letter-spacing:-.04em;line-height:1.15}
+.closingText {margin:14px 0 0;max-width:64ch;font-size:1rem;color:#51463e;line-height:1.7}
+.more>summary {box-sizing:border-box;width:fit-content;max-width:90%;margin:12px 5% 0;margin-inline-start:max(5%,calc((100% - 1120px)/2));padding:11px 0;font-size:1rem;text-decoration:underline;text-underline-offset:4px}
+.nextStep {margin-top:clamp(32px,4vw,56px);border-top:1px solid #d8cec4;padding-top:clamp(32px,4vw,56px)}
+.closingActions {display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.closingActions a {box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:1px solid #934422;border-radius:6px;color:#80391e;font-weight:650;text-decoration:none}
+.closingActions a:first-child {background:#934422;color:#fff}
+.closingActions a:hover {text-decoration:underline;text-underline-offset:4px}
+.closingActions a:focus-visible {outline:3px solid #80391e;outline-offset:3px}
+@media(max-width:480px){.closingActions{display:grid}}
 .directory :focus-visible,.hero :focus-visible,.more summary:focus-visible,.note summary:focus-visible {outline:3px solid #ad582e;outline-offset:3px}
 @media(max-width:780px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.leaders .card{grid-template-columns:88px 1fr}}
 @media(max-width:640px){.heroGrid{grid-template-columns:1fr;gap:24px}.metrics,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.leaders{grid-template-columns:1fr}.leaders .card{grid-template-columns:96px 1fr}.directoryBar{display:grid;align-items:start}.directoryBar label{min-width:0}.hero h1{font-size:clamp(2.5rem,10vw,3.4rem)}}
