@@ -17,4 +17,12 @@
 @media (max-width: 760px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { max-width: 22ch; }
+  /* Deja libre el carril de los controles flotantes mientras se recorre el selector. */
+  .choices { margin-inline-end: max(0px, calc(92px - 5vw)); }
 }
+@media (max-width: 370px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
+:global(body):has(.page) :global(.site-header .logo-name),
+.page :global(.breadcrumb-current) { color: #fff9f2; }
+:global(body):has(.page) :global(.site-header .hamburger span) { background: #fff9f2; }
