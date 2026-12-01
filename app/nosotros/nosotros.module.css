@@ -34,6 +34,11 @@
 .links a,.links button {display:inline-flex;align-items:center;min-height:44px;color:#904122;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:600;font-size:.92rem;background:none;border:none;padding:0;cursor:pointer}
 .leaders .card {display:grid;grid-template-columns:minmax(85px,32%) 1fr;align-items:center}
 .grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+.contactGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.grid + .contactGrid {margin-top:20px}
+.compact {display:flex;align-items:flex-start;padding:14px;gap:12px}
+.compact .initials {width:40px;flex:none;border-radius:50%;font-size:.95rem}
+.compact .bio {padding:0}
 .directoryBar {display:flex;justify-content:space-between;align-items:end;gap:16px;margin:40px 0 16px}
 .directoryBar h3 {margin:0}
 .directoryBar label {display:grid;gap:4px;font-size:.84rem;font-weight:600}

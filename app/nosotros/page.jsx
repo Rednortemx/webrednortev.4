@@ -9,7 +9,7 @@ import Directory from './Directory';
 import styles from './nosotros.module.css';
 
 export const metadata = {
-  title: 'Nosotros | Rednorte Inmobiliaria en Monterrey',
+  title: { absolute: 'Nosotros | Rednorte Inmobiliaria en Monterrey' },
   description:
     'Conoce la historia de Rednorte Inmobiliaria, empresa regiomontana fundada en 2018 para profesionalizar la asesoría inmobiliaria mediante preparación, procesos, análisis y tecnología.',
   alternates: {
@@ -286,7 +286,7 @@ export default function NosotrosPage() {
   const founder = { name, role, photo, profileSlug: slug };
   const portraits = [founder, coordinator, ...advisors].filter((person) => person.photo);
   return (
-    <div className="page-content about-page">
+    <main className="page-content about-page">
       <Breadcrumb items={[{ label: 'Nosotros' }]} />
 
       <script
@@ -573,7 +573,7 @@ export default function NosotrosPage() {
       <section className="about-final-cta">
         <div className="about-shell about-final-card">
           <div>
-            <p className="section-label about-label-light">SIGUIENTE PASO</p>
+            <p className={styles.kicker}>Siguiente paso</p>
             <h2>¿En qué podemos ayudarte?</h2>
             <p>
               Explora nuestros servicios, conoce las propiedades disponibles o habla con nuestro
@@ -593,6 +593,6 @@ export default function NosotrosPage() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
