@@ -1,0 +1,28 @@
+.hero { background: #211e1b; color: #fff9f2; }
+.shell { width: min(1120px, 90%); margin-inline: auto; padding-block: clamp(2rem, 5vw, 4.5rem); display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+.kicker { color: #f4b390; font-size: .875rem; text-transform: uppercase; font-weight: 650; letter-spacing: .1em; }
+.hero h1 { color: inherit; font: inherit; font-size: clamp(2rem, 3.7vw, 3.7rem); font-weight: 650; letter-spacing: -.05em; line-height: 1.07; margin: .8rem 0 1rem; }
+.lead { max-width: 54ch; color: #e5dad1; font-size: 1rem; line-height: 1.65; }
+.choices { display: block; padding: clamp(1rem, 2.4vw, 2rem); border-radius: 12px; background: #fbf9f6; color: #29231f; }
+.choices a { white-space: normal; }
+.choices h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -.035em; }
+.pair { margin-top: 1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.pair h3 { grid-column: 1/-1; font-size: .875rem; color: #51463e; font-weight: 600; }
+.pair a { display: flex; min-height: 46px; align-items: center; padding: .6rem .8rem; line-height: 1.25; color: #76371e; font-size: 1rem; font-weight: 600; border: 1px solid #cbb7a9; border-radius: 6px; background: white; text-decoration: none; }
+.pair a:hover { background: #f1e4d9; border-color: #934422; }
+.other { display: flex; gap: 0 1rem; flex-wrap: wrap; border-top: 1px solid #ddd4ca; margin-top: 1.25rem; padding-top: .4rem; }
+.other a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 600; color: #76371e; text-underline-offset: 3px; text-decoration: underline; }
+.choices a:focus-visible { outline: 3px solid #934422; outline-offset: 2px; }
+.page :global(.services-hub-group) { scroll-margin-top: 5.5rem; }
+@media (max-width: 760px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { max-width: 22ch; }
+  /* Deja libre el carril de los controles flotantes mientras se recorre el selector. */
+  .choices { margin-inline-end: max(0px, calc(92px - 5vw)); }
+}
+@media (max-width: 370px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
+:global(body):has(.page) :global(.site-header .logo-name),
+.page :global(.breadcrumb-current) { color: #fff9f2; }
+:global(body):has(.page) :global(.site-header .hamburger span) { background: #fff9f2; }
