@@ -3,7 +3,8 @@
 .kicker { color: #f4b390; font-size: .875rem; text-transform: uppercase; font-weight: 650; letter-spacing: .1em; }
 .hero h1 { color: inherit; font: inherit; font-size: clamp(2rem, 3.7vw, 3.7rem); font-weight: 650; letter-spacing: -.05em; line-height: 1.07; margin: .8rem 0 1rem; }
 .lead { max-width: 54ch; color: #e5dad1; font-size: 1rem; line-height: 1.65; }
-.choices { padding: clamp(1rem, 2.4vw, 2rem); border-radius: 12px; background: #fbf9f6; color: #29231f; }
+.choices { display: block; padding: clamp(1rem, 2.4vw, 2rem); border-radius: 12px; background: #fbf9f6; color: #29231f; }
+.choices a { white-space: normal; }
 .choices h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -.035em; }
 .pair { margin-top: 1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
 .pair h3 { grid-column: 1/-1; font-size: .875rem; color: #51463e; font-weight: 600; }
