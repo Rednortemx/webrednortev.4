@@ -3,6 +3,11 @@ import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import { serializeJsonLd } from '@/lib/security';
 
+import { advisors, coordinator } from '@/lib/teamDirectory';
+import { getTeamMember } from '@/lib/teamMembers';
+import Directory from './Directory';
+import styles from './nosotros.module.css';
+
 export const metadata = {
   title: 'Nosotros | Rednorte Inmobiliaria en Monterrey',
   description:
@@ -277,6 +282,9 @@ function EcosystemCard({ item }) {
 }
 
 export default function NosotrosPage() {
+  const { name, role, photo, slug } = getTeamMember('roque-avila');
+  const founder = { name, role, photo, profileSlug: slug };
+  const portraits = [founder, coordinator, ...advisors].filter((person) => person.photo);
   return (
     <div className="page-content about-page">
       <Breadcrumb items={[{ label: 'Nosotros' }]} />
@@ -286,56 +294,58 @@ export default function NosotrosPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
       />
 
-      <section className="about-hero">
-        <div className="about-shell about-hero-grid">
+      <section className={styles.hero}>
+        <div className={styles.shell + ' ' + styles.heroGrid}>
           <div>
-            <p className="section-label about-label-light">REDNORTE INMOBILIARIA</p>
-            <h1>Profesionalizar la asesoría inmobiliaria desde Monterrey</h1>
-            <p className="about-hero-lead">
-              Rednorte nació en enero de 2018 con una idea sencilla: para ofrecer una mejor
-              asesoría inmobiliaria necesitamos personas mejor preparadas, procesos más claros y
-              una empresa dispuesta a hacerse responsable de cómo trabaja.
-            </p>
-            <p className="about-hero-support">
-              Hoy acompañamos a propietarios, compradores, arrendadores, inversionistas y
-              empresas en todo Nuevo León combinando preparación, análisis, tecnología y
-              experiencia local.
-            </p>
-            <div className="about-actions">
-              <Link className="about-btn about-btn-primary" href="/servicios">
-                Conocer nuestros servicios
-              </Link>
-              <Link className="about-btn about-btn-secondary" href="/equipo">
-                Conocer al equipo
-              </Link>
-            </div>
+            <p className={styles.kicker}>Nosotros · Monterrey, Nuevo León</p>
+            <h1>Las personas detrás de Rednorte</h1>
+            <p className={styles.lead}>Empezamos en 2018 con cinco personas en una oficina de 9 m² en Calzada San Pedro. Hoy, desde San Pedro Garza García, acompañamos a quienes compran, venden, rentan o invierten en Nuevo León.</p>
+            <a className={styles.primary} href="#equipo">Conoce al equipo <span aria-hidden="true">↓</span></a>
           </div>
-
-          <aside className="about-hero-card">
-            <span>NACIMOS EN MONTERREY</span>
-            <h2>Conocemos Nuevo León.</h2>
-            <p>
-              Somos una empresa orgullosamente regiomontana, con sede en San Pedro Garza García
-              y cobertura inmobiliaria en todo Nuevo León.
-            </p>
-            <dl>
-              <div>
-                <dt>Fundación</dt>
-                <dd>Enero de 2018</dd>
-              </div>
-              <div>
-                <dt>Sede</dt>
-                <dd>San Pedro Garza García</dd>
-              </div>
-              <div>
-                <dt>Equipo</dt>
-                <dd>Más de 30 personas</dd>
-              </div>
-            </dl>
-          </aside>
+          <div className={styles.mosaic} aria-hidden="true">
+            {portraits.map((person) => <Image key={person.name} src={person.photo} alt="" width={112} height={112} />)}
+          </div>
         </div>
       </section>
 
+      <section className={styles.figures} aria-label="Trayectoria de Rednorte">
+        <div className={styles.shell}>
+          <dl className={styles.metrics}>
+            {stats.map((stat) => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
+          </dl>
+          <details className={styles.note}>
+            <summary>Fuente y periodo de las cifras</summary>
+            <p>Las 310 compraventas corresponden a operaciones cerradas y registradas por Rednorte entre el 1 de enero de 2021 y el 2 de septiembre de 2026. El monto superior a $1,500 millones corresponde al valor acumulado de compraventas y arrendamientos cerrados en ese periodo; no representa ingresos ni comisiones.</p>
+          </details>
+        </div>
+      </section>
+
+      <Directory founder={founder} coordinator={coordinator} advisors={advisors} />
+
+      <section className="about-process-section">
+        <div className="about-shell">
+          <div className="about-section-heading about-section-heading-centered">
+            <p className="section-label">UN MÉTODO, DIFERENTES OPERACIONES</p>
+            <h2>Cómo trabaja Rednorte</h2>
+            <p>
+              Cada servicio tiene particularidades, pero nuestra forma de abordar una operación
+              parte de la misma lógica.
+            </p>
+          </div>
+
+          <div className="about-process-grid">
+            {process.map((step) => (
+              <article className="about-process-card" key={step.title}>
+                <span>{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <details className={styles.more}>
+        <summary>Más sobre Rednorte: historia, alianzas y sede</summary>
       <section className="about-story">
         <div className="about-shell about-story-grid">
           <div className="about-story-heading">
@@ -367,37 +377,6 @@ export default function NosotrosPage() {
           </div>
         </div>
       </section>
-
-      <section className="about-results" aria-labelledby="about-results-title">
-        <div className="about-shell">
-          <div className="about-section-heading about-section-heading-centered">
-            <p className="section-label">RECORRIDO Y EXPERIENCIA</p>
-            <h2 id="about-results-title">Resultados construidos operación por operación</h2>
-            <p>
-              Preferimos hablar de trayectoria con datos verificables y periodos definidos, no con
-              cifras aisladas de inventario que cambian todos los días.
-            </p>
-          </div>
-
-          <div className="about-stats-grid">
-            {stats.map((stat) => (
-              <div className="about-stat" key={stat.label}>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
-          </div>
-
-          <p className="about-methodology-note">
-            * Las 310 compraventas corresponden a operaciones cerradas y registradas por Rednorte
-            entre el 1 de enero de 2021 y el 2 de septiembre de 2026. El monto superior a $1,500
-            millones corresponde al valor acumulado registrado en el portafolio de operaciones de
-            compraventa y arrendamiento cerradas por Rednorte durante el mismo periodo. 2026 es un
-            año en curso. Estas cifras no representan ingresos ni comisiones de Rednorte.
-          </p>
-        </div>
-      </section>
-
       <section className="about-purpose">
         <div className="about-shell about-purpose-grid">
           <article className="about-purpose-card about-purpose-card-dark">
@@ -440,30 +419,6 @@ export default function NosotrosPage() {
           </div>
         </div>
       </section>
-
-      <section className="about-process-section">
-        <div className="about-shell">
-          <div className="about-section-heading about-section-heading-centered">
-            <p className="section-label">UN MÉTODO, DIFERENTES OPERACIONES</p>
-            <h2>Cómo trabaja Rednorte</h2>
-            <p>
-              Cada servicio tiene particularidades, pero nuestra forma de abordar una operación
-              parte de la misma lógica.
-            </p>
-          </div>
-
-          <div className="about-process-grid">
-            {process.map((step) => (
-              <article className="about-process-card" key={step.title}>
-                <span>{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="about-culture-tech">
         <div className="about-shell about-culture-tech-grid">
           <article className="about-culture-card">
@@ -614,7 +569,7 @@ export default function NosotrosPage() {
           </dl>
         </div>
       </section>
-
+      </details>
       <section className="about-final-cta">
         <div className="about-shell about-final-card">
           <div>
@@ -632,7 +587,7 @@ export default function NosotrosPage() {
             <Link className="about-btn about-btn-secondary" href="/servicios/comprar-propiedad">
               Comprar o invertir
             </Link>
-            <Link className="about-inline-link about-inline-link-light" href="/equipo">
+            <Link className="about-inline-link about-inline-link-light" href="#equipo">
               Conocer al equipo →
             </Link>
           </div>

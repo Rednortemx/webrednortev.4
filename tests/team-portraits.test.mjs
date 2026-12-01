@@ -10,6 +10,7 @@ const portraits = new Map([
   ['Jessica Rodriguez', '/equipo/jessica-rodriguez.jpg'],
   ['Judith Rodriguez', '/equipo/judith-rodriguez.jpg'],
   ['Maribel Peralta', '/equipo/maribel-peralta.jpg'],
+  ['Yolanda Cantu', '/equipo/yolanda-cantu.jpg'],
 ]);
 
 function jpegDimensions(data) {
@@ -25,7 +26,7 @@ function jpegDimensions(data) {
   throw new Error('Faltan dimensiones JPEG');
 }
 
-test('asocia los seis retratos a una sola tarjeta cada uno sin crear perfiles', async () => {
+test('asocia cada retrato a una sola tarjeta sin crear perfiles', async () => {
   assert.equal(advisors.length, 30);
   assert.equal(advisors.filter((advisor) => portraits.has(advisor.name) && advisor.photo).length, portraits.size);
   for (const [name, photo] of portraits) {
