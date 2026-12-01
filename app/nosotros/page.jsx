@@ -283,8 +283,8 @@ function EcosystemCard({ item }) {
 
 export default function NosotrosPage() {
   const { name, role, photo, slug } = getTeamMember('roque-avila');
-  const portraits = ['Chris de la Fuente', 'Esdras Borgel', 'Diana Avila', 'Margil Moreno']
-    .map((person) => advisors.find((advisor) => advisor.name === person)).filter((person) => person?.photo);
+  const founder = { name, role, photo, profileSlug: slug };
+  const portraits = [founder, coordinator, ...advisors].filter((person) => person.photo);
   return (
     <div className="page-content about-page">
       <Breadcrumb items={[{ label: 'Nosotros' }]} />
@@ -303,7 +303,7 @@ export default function NosotrosPage() {
             <a className={styles.primary} href="#equipo">Conoce al equipo <span aria-hidden="true">↓</span></a>
           </div>
           <div className={styles.mosaic} aria-hidden="true">
-            {portraits.map((person) => <Image key={person.name} src={person.photo} alt="" width={280} height={280} sizes="(max-width: 700px) 20vw, 15vw" />)}
+            {portraits.map((person) => <Image key={person.name} src={person.photo} alt="" width={112} height={112} />)}
           </div>
         </div>
       </section>
@@ -320,7 +320,7 @@ export default function NosotrosPage() {
         </div>
       </section>
 
-      <Directory founder={{ name, role, photo, profileSlug: slug }} coordinator={coordinator} advisors={advisors} />
+      <Directory founder={founder} coordinator={coordinator} advisors={advisors} />
 
       <section className="about-process-section">
         <div className="about-shell">
