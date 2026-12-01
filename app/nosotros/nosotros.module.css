@@ -37,7 +37,7 @@
 .directoryBar {display:flex;justify-content:space-between;align-items:end;gap:16px;margin:40px 0 16px}
 .directoryBar h3 {margin:0}
 .directoryBar label {display:grid;gap:4px;font-size:.84rem;font-weight:600}
-.directoryBar input {background:white;color:#29231f;font:inherit;font-size:1rem;padding:10px 12px;border:1px solid #887c72;border-radius:5px}
+.directoryBar input {width:100%;min-width:0;box-sizing:border-box;background:white;color:#29231f;font:inherit;font-size:1rem;padding:10px 12px;border:1px solid #887c72;border-radius:5px}
 .status:empty {margin:0}
 .moreButton {background:transparent;color:#803a20;border:1px solid #a5664a;margin-top:20px}
 .moreButton:hover {background:#f0e4da}
