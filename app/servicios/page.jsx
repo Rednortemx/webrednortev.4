@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import WhatsAppGateButton from '@/components/WhatsAppGateButton';
-import ServiceEditorialNav from '@/components/servicios/ServiceEditorialNav';
+import styles from './portada.module.css';
 
 export const metadata = {
   title: 'Servicios inmobiliarios en Monterrey',
@@ -37,9 +37,10 @@ const ownerServices = [
   {
     number: '02',
     title: 'Rentar una propiedad',
+    cardTitle: 'Poner mi propiedad en renta',
     description:
       'Estimamos la renta, promovemos el inmueble, perfilamos e investigamos prospectos y coordinamos negociación, contrato y entrega.',
-    cta: 'Quiero rentar mi propiedad',
+    cta: 'Buscar un inquilino',
     href: '/servicios/rentar-propiedad',
   },
   {
@@ -175,7 +176,7 @@ function ServiceCard({ service }) {
       <span className="services-hub-number" aria-hidden="true">
         {service.number}
       </span>
-      <h3>{service.title}</h3>
+      <h3>{service.cardTitle || service.title}</h3>
       <p>{service.description}</p>
       <span className="services-hub-link">{service.cta} →</span>
     </Link>
@@ -203,50 +204,41 @@ function ServiceGroup({ label, title, description, services, id }) {
 
 export default function ServiciosPage() {
   return (
-    <div className="page-content services-hub-page service-editorial service-editorial--hub">
+    <main className={`page-content services-hub-page service-editorial service-editorial--hub ${styles.page}`}>
       <Breadcrumb items={[{ label: 'Servicios' }]} />
-      <ServiceEditorialNav active="all" />
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <section className="services-hub-hero">
-        <div className="services-hub-shell services-hub-hero-grid">
+      <section className={styles.hero}>
+        <div className={styles.shell}>
           <div>
-            <p className="section-label services-hub-label-light">SERVICIOS INMOBILIARIOS</p>
+            <p className={styles.kicker}>Rednorte · Nuevo León</p>
             <h1>Servicios inmobiliarios en Monterrey para comprar, vender, rentar e invertir</h1>
-            <p className="services-hub-hero-lead">
+            <p className={styles.lead}>
               Rednorte acompaña a propietarios, compradores, inversionistas y empresas con
               soluciones inmobiliarias adaptadas al objetivo de cada operación.
             </p>
-            <p className="services-hub-hero-support">
-              Explora nuestros servicios y encuentra el punto de entrada adecuado para tu
-              propiedad, búsqueda o inversión en Nuevo León.
-            </p>
-            <div className="services-hub-actions">
-              <Link className="services-hub-btn services-hub-btn-primary" href="#propietarios">
-                Soy propietario
-              </Link>
-              <Link className="services-hub-btn services-hub-btn-secondary" href="#compradores">
-                Quiero comprar o invertir
-              </Link>
+          </div>
+          <nav className={styles.choices} aria-labelledby="elige-operacion">
+            <h2 id="elige-operacion">¿Qué quieres hacer?</h2>
+            <div className={styles.pair}>
+              <h3>Tengo una propiedad</h3>
+              <Link href="/servicios/vender-propiedad">Vender mi propiedad</Link>
+              <Link href="/servicios/rentar-propiedad">Ponerla en renta</Link>
             </div>
-          </div>
-
-          <div className="services-hub-hero-panel">
-            <span>9 SERVICIOS</span>
-            <h2>Una estructura clara para necesidades distintas</h2>
-            <ul>
-              <li>Propietarios que quieren vender, rentar o conocer el valor de un inmueble.</li>
-              <li>Compradores e inversionistas que buscan comparar y decidir con más información.</li>
-              <li>Empresas y operaciones comerciales, industriales o de alta coordinación.</li>
-            </ul>
-            <Link className="services-hub-inline-link" href="/contacto">
-              No sé qué servicio necesito →
-            </Link>
-          </div>
+            <div className={styles.pair}>
+              <h3>Busco una propiedad</h3>
+              <Link href="/servicios/comprar-propiedad">Comprar una propiedad</Link>
+              <Link href="/propiedades?operacion=Renta">Ver propiedades en renta</Link>
+            </div>
+            <div className={styles.other}>
+              <Link href="/servicios/inversion-inmobiliaria">Quiero invertir</Link>
+              <a href="#especializados">Servicios para empresas</a>
+            </div>
+          </nav>
         </div>
       </section>
 
@@ -319,6 +311,6 @@ export default function ServiciosPage() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
