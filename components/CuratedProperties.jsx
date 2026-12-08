@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { buildPropertySlug } from '@/lib/slug';
+import { carouselTarget } from '@/lib/luxuryCarousel.mjs';
 
 function featureLine(property) {
   const parts = [];
@@ -15,29 +16,62 @@ function featureLine(property) {
 
 export default function CuratedProperties({ properties }) {
   const trackRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const [inView, setInView] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const count = properties?.length ?? 0;
 
-  if (!properties || properties.length < 3) return null;
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReducedMotion(preference.matches);
+    sync();
+    preference.addEventListener('change', sync);
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio >= 0.25), { threshold: 0.25 });
+    observer.observe(track);
+    return () => {
+      preference.removeEventListener('change', sync);
+      observer.disconnect();
+    };
+  }, [count]);
 
   function move(direction) {
     const track = trackRef.current;
     if (!track) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollBy({
-      left: direction * track.clientWidth * 0.82,
-      behavior: reduceMotion ? 'auto' : 'smooth',
-    });
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const max = track.scrollWidth - track.clientWidth;
+    const { left, wrap } = carouselTarget(track.scrollLeft, max, step, direction);
+    track.scrollTo({ left, behavior: reduceMotion || wrap ? 'instant' : 'smooth' });
   }
 
+  useEffect(() => {
+    if (count < 3 || paused || reducedMotion || !inView || hovering) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) move(1);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [count, paused, reducedMotion, inView, hovering]);
+
+  if (count < 3) return null;
+
   return (
-    <div className="curated-carousel" role="region" aria-roledescription="carrusel" aria-label="Selección Rednorte">
+    <div className="curated-carousel" role="region" aria-roledescription="carrusel" aria-label="Selección Rednorte"
+      onPointerEnter={e => setHovering(e.pointerType === 'mouse')} onPointerLeave={() => setHovering(false)}
+      onFocusCapture={e => { if (e.target.matches(':focus-visible')) setPaused(true); }}>
       <div className="curated-carousel-controls">
-        <p>{String(properties.length).padStart(2, '0')} propiedades seleccionadas</p>
+        <p>Selección del día <span>·</span> {properties.length} propiedades</p>
         <div>
+          {!reducedMotion && <button type="button" onClick={() => setPaused(p => !p)}
+            aria-label={paused ? 'Reanudar carrusel' : 'Pausar carrusel'}>{paused ? '▶' : 'Ⅱ'}</button>}
           <button type="button" onClick={() => move(-1)} aria-label="Ver propiedad anterior">←</button>
           <button type="button" onClick={() => move(1)} aria-label="Ver propiedad siguiente">→</button>
         </div>
       </div>
-      <div className="curated-property-track" ref={trackRef} tabIndex={0}>
+      <div className="curated-property-track" ref={trackRef} tabIndex={0}
+        onPointerDown={e => { if (e.pointerType === 'touch') setPaused(true); }}>
         {properties.map((property, index) => {
           const href = `/propiedades/${buildPropertySlug(property)}`;
           return (
@@ -47,7 +81,7 @@ export default function CuratedProperties({ properties }) {
                   src={property.imgs[0]}
                   alt={property.title}
                   fill
-                  sizes="(max-width: 700px) 88vw, (max-width: 1100px) 72vw, 820px"
+                  sizes="(max-width: 1300px) 46vw, 620px"
                 />
                 <span className="curated-property-operation">{property.op}</span>
                 <span className="curated-property-index">

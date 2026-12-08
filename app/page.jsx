@@ -7,6 +7,7 @@ import FaqHome from '@/components/FaqHome';
 import { faqSchema } from '@/lib/schema';
 import { toPropertyCardData } from '@/lib/properties';
 import { fetchLuxuryProperties } from '@/lib/luxuryProperties';
+import { selectDailyLuxury } from '@/lib/homeLuxurySelection.mjs';
 import { serializeJsonLd } from '@/lib/security';
 import { SITE_METRICS } from '@/lib/siteConfig';
 import { socialMetadata } from '@/lib/socialPreviews';
@@ -30,9 +31,7 @@ function propsFilterHref(operacion, tipo, categoria) {
 export default async function HomePage() {
   const luxury = await fetchLuxuryProperties();
 
-  const featured = luxury.properties
-    .filter((property) => property?.imgs?.length)
-    .slice(0, 8)
+  const featured = selectDailyLuxury(luxury.properties)
     .map((property) => toPropertyCardData(property, 1));
 
   return (
