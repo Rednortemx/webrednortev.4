@@ -22,8 +22,9 @@ export default function CuratedProperties({ properties }) {
     const track = trackRef.current;
     if (!track) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
     track.scrollBy({
-      left: direction * track.clientWidth * 0.82,
+      left: direction * step,
       behavior: reduceMotion ? 'auto' : 'smooth',
     });
   }
@@ -31,7 +32,7 @@ export default function CuratedProperties({ properties }) {
   return (
     <div className="curated-carousel" role="region" aria-roledescription="carrusel" aria-label="Selección Rednorte">
       <div className="curated-carousel-controls">
-        <p>{String(properties.length).padStart(2, '0')} propiedades seleccionadas</p>
+        <p>Selección del día <span>·</span> {properties.length} propiedades</p>
         <div>
           <button type="button" onClick={() => move(-1)} aria-label="Ver propiedad anterior">←</button>
           <button type="button" onClick={() => move(1)} aria-label="Ver propiedad siguiente">→</button>

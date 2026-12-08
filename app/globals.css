@@ -2254,7 +2254,7 @@ body:has(.property-detail-refresh) .translate-float { bottom: 4.35rem; backgroun
  .home-hero-inventory-link { width: 100%; min-width: 0; }
  .home-hero-inventory-note { display: none; }
  .curated-carousel-controls p { max-width: 160px; }
- .curated-property-card { flex-basis: 88vw; }
+ .curated-property-card { flex-basis: 84%; }
  .curated-property-image { min-height: 0; }
  .curated-property-copy { grid-template-columns: 1fr; }
  .curated-property-price { align-items: flex-start; text-align: left; }
