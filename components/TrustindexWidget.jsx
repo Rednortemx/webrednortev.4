@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import usePrivacyConsent from './usePrivacyConsent';
+import { GOOGLE_REVIEWS_URL } from '@/lib/socialLinks';
 
 const WIDGET_ID = '2febd0b79c3a9262701634a905e';
 
@@ -60,17 +61,17 @@ export default function TrustindexWidget({ variant = 'default' }) {
 
   if (!optional) {
     return (
-      <div className={`external-content-placeholder external-content-placeholder--reviews${variant === 'home' ? ' home-review-consent' : ''}`} role="region" aria-label="Reseñas externas de Trustindex">
+      <div key="consent" className={`external-content-placeholder external-content-placeholder--reviews${variant === 'home' ? ' home-review-consent' : ''}`} role="region" aria-label="Reseñas externas de Trustindex">
         <span className="review-consent-kicker">Opiniones verificadas</span>
         <strong>Consulta las experiencias de nuestros clientes</strong>
         <p>Para mostrar las reseñas aquí necesitamos tu permiso para cargar el servicio externo de Trustindex.</p>
         <div className="external-content-actions">
           <button type="button" onClick={allowOptional}>Permitir y cargar reseñas</button>
-          <a href="https://www.google.com/search?q=Rednorte+Inmobiliaria+rese%C3%B1as" target="_blank" rel="noopener noreferrer">Ver en Google</a>
+          {variant !== 'home' && <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Ver en Google</a>}
         </div>
       </div>
     );
   }
 
-  return <div ref={contenedorRef} />;
+  return <div key="widget" ref={contenedorRef} />;
 }
