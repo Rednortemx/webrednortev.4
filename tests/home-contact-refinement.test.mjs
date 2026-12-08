@@ -45,9 +45,14 @@ test('Inicio alinea servicios y evita datos visuales desactualizados', async () 
 
   assert.doesNotMatch(home, /equipo\.jpg/);
   assert.match(home, /nosotros-brand-panel/);
-  assert.match(reviews, /<strong>4\.7<\/strong>/);
-  assert.match(reviews, /158 opiniones en Google/);
-  assert.match(reviews, /4\.7 de 5, basada en 158 opiniones/);
+  assert.doesNotMatch(reviews, /\d[.,]\d|\d+\s+(opiniones|reseñas)|★/);
+  assert.match(reviews, /href=\{GOOGLE_REVIEWS_URL\}[^>]*>Ver reseñas en Google</);
+  assert.match(reviews, /<TrustindexWidget variant="home"\s*\/>/);
+  const { GOOGLE_REVIEWS_URL } = await import('../lib/socialLinks.js');
+  const profile = new URL(GOOGLE_REVIEWS_URL);
+  assert.equal(profile.hostname, 'www.google.com');
+  assert.equal(profile.searchParams.get('query_place_id'), 'ChIJ64qgau29YoYRiyRsFbcAcSs');
+  assert.match(trustindex, /if \(!optional\) return;/);
   assert.match(trustindex, /new IntersectionObserver/);
   assert.match(trustindex, /rootMargin: '320px 0px'/);
   assert.match(styles, /grid-template-columns: minmax\(0,\.72fr\) minmax\(0,1\.2fr\) minmax\(250px,\.62fr\)/);

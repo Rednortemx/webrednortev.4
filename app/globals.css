@@ -1581,15 +1581,6 @@ body:has(.home-refresh) .hamburger span { background: #fff; }
 }
 .home-editorial-button:hover { background: #bf542f; border-color: #bf542f; }
 .home-reviews { background: #e8e3dc; }
-.home-review-summary { padding-bottom: .25rem; }
-.home-review-summary strong { display: block; color: #17130f; font-size: clamp(3.5rem,7vw,7rem); font-weight: 600; line-height: .78; letter-spacing: -.07em; }
-.home-review-summary span { display: block; margin-top: 1.15rem; letter-spacing: .18em; }
-.home-review-stars {
- width: max-content; color: transparent;
- background: linear-gradient(90deg, #b84f2c 0 92%, rgba(23,19,15,.2) 92% 100%);
- background-clip: text; -webkit-background-clip: text;
-}
-.home-review-summary p { margin: .65rem 0 0; color: #675c52; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
 .home-review-consent {
  min-height: 280px; padding: clamp(2rem,5vw,4rem); border: 1px solid rgba(26,18,8,.16); border-radius: 0;
  background: rgba(255,255,255,.34);
