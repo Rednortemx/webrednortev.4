@@ -1,0 +1,24 @@
+.page {color:#2a2a2a; max-width:1200px; margin:auto; padding:clamp(16px,4vw,48px); line-height:1.6;}
+.page p {margin:.85em 0; font-size:1rem; line-height:1.65;}
+.page h1,.page h2,.page h3 {font-family:Georgia,serif; color:inherit; margin:0; line-height:1.12; text-wrap:balance;}
+.page h1 {font-size:clamp(2.15rem,4.5vw,4.1rem); letter-spacing:-.04em;}
+.page h2 {font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.025em;}
+.page h3 {font-size:1.35rem;}
+.page a {color:inherit;text-decoration:underline; text-underline-offset:4px;}
+.hero {display:grid; grid-template-columns:1.8fr 1fr; background:#f7f3ee; border-radius:20px; overflow:hidden;}
+.hero>div,.hero aside {padding:clamp(24px,4vw,56px);}
+.hero .label {font-weight:700; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:#8b1e2d; margin:0 0 24px;}
+.hero .action {display:inline-block; background:#8b1e2d;color:white; text-decoration:none; font-weight:600; padding:14px 20px;border-radius:8px; margin-top:12px;}
+.hero aside {background:#8b1e2d;color:white; display:flex;flex-direction:column; justify-content:center;align-items:flex-start;}
+.hero aside strong {font:7.5rem/.97 Georgia,serif;}
+.hero aside h2 {font-size:1.85rem;}
+.steps,.terms {margin:clamp(36px,6vw,76px) auto;}
+.steps ol {display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;padding:0;margin:30px 0 0;counter-reset:step;}
+.steps li {border-top:1px solid #d8c9c0;counter-increment:step;}
+.steps li::before {content:"0" counter(step); color:#8b1e2d;display:block;font-weight:700;margin:16px 0;}
+.terms {max-width:790px;scroll-margin-top:130px;}
+.terms details {border-bottom:1px solid #d8c9c0;}
+.terms summary {padding:18px 0;cursor:pointer; font-weight:600;}
+.terms details p {margin:0 0 20px;}
+.terms a {color:#8b1e2d;}
+@media(max-width:760px){.hero,.steps ol {grid-template-columns:1fr;}.hero aside strong {font-size:5rem;}.steps ol{gap:12px;}}
