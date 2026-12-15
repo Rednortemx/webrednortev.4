@@ -48,7 +48,7 @@
   outline: 3px solid #bb622b;
   outline-offset: 4px;
 }
-.shell .info {
+.shell .conditions {
   scroll-margin-top: 92px;
 }
 .shell .eyebrow {
@@ -99,7 +99,7 @@
   gap: 6.5%;
 }
 .hero {
-  padding: clamp(40px, 5.2vw, 78px) 0;
+  padding: clamp(38px, 3.8vw, 52px) 0;
 }
 .intro,
 .calc,
@@ -218,7 +218,7 @@
   bottom: 0;
   stroke: #f9cca6;
   stroke-width: 1;
-  opacity: 0.27;
+  opacity: 0.18;
   z-index: -1;
 }
 .output {
@@ -247,7 +247,7 @@
 .extra {
   font-size: 0.88rem;
   text-wrap: pretty;
-  max-width: 80%;
+  width: 100%;
 }
 .shell .cta {
   width: 100%;
@@ -276,63 +276,130 @@
   margin-top: 14px;
   line-height: 1.55;
 }
+
+.services,
 .conditions {
   border-top: 1px solid var(--rule);
-  padding: clamp(36px, 4.2vw, 60px) 0 0;
-  align-items: start;
+  padding: clamp(36px, 3.2vw, 46px) 0;
 }
-.proof {
-  isolation: isolate;
-  overflow: hidden;
-  position: relative;
-  border-radius: 18px;
-  color: white;
-  min-height: 420px;
+.services .eyebrow,
+.cost .eyebrow {
+  margin-bottom: 12px;
+}
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 4%;
+  padding: 0;
+  margin: 36px 0 0;
+  list-style: none;
+}
+.benefits li {
   display: flex;
-  align-items: flex-end;
-  padding: clamp(20px, 2.5vw, 36px);
-  background: #46362e;
+  gap: 16px;
 }
-.proof img {
+.benefits svg {
+  flex: none;
+  color: var(--wine);
+  margin-top: 1px;
+}
+.benefits h3 {
+  font-size: clamp(1.35rem, 1.9vw, 1.68rem);
+  line-height: 1.17;
+  letter-spacing: -0.024em;
+}
+.benefits p {
+  margin-top: 7px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.team {
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: clamp(36px, 3.2vw, 46px);
+}
+.team .photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
   object-fit: cover;
-  z-index: -2;
+  object-position: 50% 55%;
+  aspect-ratio: 1.3;
 }
-.proof:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(0deg, #21140ff5, #261811bb 34%, #26181114 83%);
+.team > div {
+  padding: clamp(28px, 2.8vw, 40px);
 }
-.proof strong {
-  font: 400 4.5rem/0.98 var(--serif);
-  letter-spacing: -0.045em;
+.brands,
+.brands span,
+.track {
+  display: flex;
+  align-items: center;
 }
-.proof p {
-  color: white;
-  font-size: 1.06rem;
+.brands {
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.brands span:first-child {
+  gap: 6px;
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+.brands span + span {
+  font: 1.5rem var(--serif);
+  color: var(--quiet);
+}
+.team p,
+.cost p:not(.eyebrow) {
+  margin-top: 14px;
+  font-size: 0.93rem;
+  line-height: 1.58;
+}
+.track {
+  border-top: 1px solid #d6c7ba;
+  gap: 16px;
+  margin: 22px 0 13px;
+  padding-top: 18px;
+}
+.track strong {
+  color: var(--wine);
+  font: 400 3.6rem/1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.track p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.89rem;
   font-weight: 600;
 }
-.proof small {
-  font-size: 0.79rem;
-  color: #fcf4ee;
+.track small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--quiet);
 }
 .sources {
-  margin-top: 24px;
   gap: 22px;
   flex-wrap: wrap;
 }
 .sources a {
-  color: white;
-  font-size: 0.83rem;
-  text-decoration-color: #ffffff80;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
-.info .eyebrow {
-  margin-bottom: 9px;
+.conditions {
+  align-items: start;
+  grid-template-columns: 1fr 1.12fr;
 }
-.info h2 + p {
-  margin: 12px 0 18px;
-  font-size: 0.92rem;
+.cost h2 {
+  font-style: italic;
+  color: var(--wine);
+  font-size: clamp(2.6rem, 4vw, 3.65rem);
+}
+.cost p {
+  max-width: 440px;
 }
 .shell details {
   border-top: 1px solid var(--rule);
@@ -370,22 +437,44 @@
   font-size: 0.8rem;
   margin-top: 12px;
 }
+
 .end {
-  justify-content: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 20px 32px;
-  margin-top: 40px;
+  gap: 22px;
+  padding: 36px clamp(26px, 4vw, 60px);
+  border-radius: 16px;
+  color: white;
+  background: linear-gradient(110deg, #541727, #8b1e2d);
+}
+.end h2 {
+  font-size: clamp(2rem, 3vw, 2.9rem);
+}
+.end p,
+.end .demo {
+  color: #fff1e6;
+  margin-top: 10px;
+  font-size: 0.92rem;
+}
+.actions {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
 }
 .end .cta {
-  width: auto;
   min-width: 245px;
+  color: var(--wine);
+  background: #fdf8f2;
+}
+.end .cta:hover {
+  background: #f2ddca;
 }
 .shell .whatsapp {
-  color: var(--wine);
-  text-underline-offset: 4px;
+  color: white;
   text-decoration: underline;
-  font-size: 0.89rem;
-  min-height: 44px;
+  text-underline-offset: 4px;
+  font-size: 0.84rem;
+  min-height: 40px;
   background: none;
   border: 0;
 }
@@ -530,11 +619,20 @@
     font-size: 0.84rem;
     gap: 8px;
   }
-  .extra {
-    max-width: 93%;
+
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .proof {
-    min-height: 390px;
+  .team {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .team .photo {
+    height: auto;
+    aspect-ratio: 1;
+    align-self: center;
+  }
+  .team > div {
+    padding: 24px;
   }
 }
 @media (max-width: 800px) {
@@ -550,7 +648,7 @@
     gap: 22px;
   }
   .hero {
-    padding: 30px 0 32px;
+    padding: 26px 0 30px;
   }
   .shell .eyebrow {
     font-size: 0.64rem;
@@ -600,7 +698,6 @@
   }
   .extra {
     font-size: 0.8rem;
-    max-width: 88%;
   }
   .calc .note {
     font-size: 0.7rem;
@@ -612,41 +709,103 @@
     padding: 10px 8px;
   }
   .conditions {
-    padding: 28px 0 0;
-    gap: 26px;
+    gap: 22px;
   }
-  .proof {
-    min-height: 215px;
-    border-radius: 12px;
-    padding: 20px;
+
+  .services,
+  .conditions {
+    padding: 28px 0;
   }
-  .proof:after {
-    background: linear-gradient(15deg, #21140ffa, #221814a1 60%, #251c130c);
+  .benefits {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    margin-top: 25px;
   }
-  .proof strong {
-    font-size: 3.2rem;
+  .benefits li {
+    gap: 13px;
   }
-  .proof p {
-    font-size: 0.9rem;
+  .benefits h3 {
+    font-size: 1.34rem;
   }
-  .proof small,
-  .sources a {
-    font-size: 0.73rem;
+  .benefits svg {
+    width: 23px;
+    height: 23px;
+  }
+  .benefits p {
+    margin-top: 4px;
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+  .team {
+    display: block;
+    margin-bottom: 32px;
+  }
+  .team .photo {
+    display: block;
+    aspect-ratio: 1.38;
+    object-position: 50% 57%;
+  }
+  .team > div {
+    padding: 22px 19px 24px;
+  }
+  .brands {
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+  .brands span:first-child {
+    font-size: 1rem;
+  }
+  .brands > img {
+    width: 85px;
+    height: auto;
+  }
+  .team p,
+  .cost p:not(.eyebrow) {
+    font-size: 0.86rem;
+    margin-top: 10px;
+  }
+  .track {
+    gap: 12px;
+    margin: 18px 0 12px;
+    padding-top: 16px;
+  }
+  .track strong {
+    font-size: 3rem;
+  }
+  .track p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.42;
+  }
+  .track small {
+    font-size: 0.72rem;
+    margin-top: 3px;
   }
   .sources {
-    margin-top: 17px;
-    gap: 14px;
+    gap: 16px;
   }
-  .info h2 + p {
-    font-size: 0.88rem;
+  .sources a {
+    font-size: 0.75rem;
+  }
+  .end {
+    flex-direction: column;
+    text-align: center;
+    padding: 27px 18px 14px;
+    gap: 20px;
+  }
+  .end p {
+    font-size: 0.84rem;
+  }
+  .actions {
+    width: 100%;
+  }
+  .end .cta {
+    min-width: 0;
   }
   .shell summary {
     font-size: 0.85rem;
   }
-  .end {
-    margin-top: 26px;
-    gap: 6px;
-  }
+
   .end .cta {
     width: 100%;
   }
@@ -691,13 +850,97 @@
   .output strong {
     font-size: 2.5rem;
   }
-  .proof {
-    padding: 16px;
-  }
+
   .sources {
     gap: 12px;
   }
   .sources a {
     font-size: 0.695rem;
+  }
+}
+
+.intro .lead {
+  margin-bottom: 12px;
+}
+.intro .promise {
+  font-size: 1.04rem;
+  color: var(--wine);
+  font-weight: 600;
+  margin-bottom: 22px;
+  max-width: 465px;
+}
+.extra span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 5px;
+}
+.extra b {
+  flex: none;
+  max-width: 54%;
+}
+.extra span:last-child {
+  border-top: 1px solid #ffffff52;
+  padding-top: 9px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+.extra span:last-child b {
+  font-size: 1.12rem;
+}
+.output {
+  min-width: 0;
+}
+.output > strong {
+  line-height: 1;
+}
+.output strong.long {
+  font-size: clamp(1.55rem, 3vw, 2.4rem);
+}
+.shell .end .demo {
+  color: white;
+}
+@media (max-width: 800px) {
+  .intro .promise {
+    font-size: 0.92rem;
+    line-height: 1.47;
+    margin-bottom: 14px;
+  }
+  .intro .lead {
+    margin-bottom: 7px;
+  }
+  .calc .note {
+    font-size: 0.74rem;
+  }
+  .extra span {
+    font-size: 0.78rem;
+  }
+  .result {
+    padding: 15px 16px;
+  }
+  .output strong {
+    margin-bottom: 6px;
+  }
+  .extra span:last-child {
+    padding-top: 6px;
+    margin-top: 6px;
+  }
+}
+@media (max-width: 374px) {
+  .extra span {
+    font-size: 0.71rem;
+  }
+  .extra span:last-child b {
+    font-size: 0.9rem;
+  }
+  .brands {
+    gap: 8px;
+  }
+  .sources {
+    gap: 12px;
+  }
+  .sources a {
+    font-size: 0.69rem;
   }
 }

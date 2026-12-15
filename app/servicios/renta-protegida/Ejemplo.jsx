@@ -102,9 +102,9 @@ function Form({ raw, setRaw, formRef, preview }) {
         ×
       </button>
       <p className={s.eyebrow}>Renta Protegida</p>
-      <h2 id="titulo-solicitud">¿Tu propiedad aplica?</h2>
+      <h2 id="titulo-solicitud">Cuéntanos de tu propiedad</h2>
       {status !== 'done' && (
-        <p>Te contactaremos para revisar la renta y confirmar si tu vivienda participa.</p>
+        <p>Te contactaremos para revisar el precio y confirmar si tu vivienda participa.</p>
       )}
       {preview && status !== 'done' && <p className={s.demo}>Vista previa · Envíos desactivados</p>}
       {status === 'done' ? (
@@ -178,12 +178,13 @@ export default function Experiencia({ children, preview }) {
         <div className={s.intro}>
           <p className={s.eyebrow}>Renta Protegida · Nuevo León</p>
           <h1>
-            Renta tu propiedad <em>con hasta 4 meses de protección.</em>
+            Renta tu propiedad <em>con tranquilidad.</em>
           </h1>
           <p className={s.lead}>
-            Promovemos tu vivienda y buscamos inquilino. Si deja de pagar, Ávalo puede cubrir hasta
-            cuatro rentas vencidas. <b>Rednorte paga el costo adicional de la protección.</b>
+            Promovemos tu vivienda y buscamos al inquilino. Si deja de pagar, Ávalo puede cubrir{' '}
+            <b>hasta 4 rentas vencidas.</b>
           </p>
+          <p className={s.promise}>Rednorte cubre el costo adicional de la protección.</p>
           <div className={s.links}>
             <span>
               <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -226,7 +227,15 @@ export default function Experiencia({ children, preview }) {
                     {money(estimate.maximum)}
                   </strong>
                   <div className={s.extra}>
-                    Rednorte aporta <b>{money(estimate.difference)}</b> por la protección adicional.
+                    <span>
+                      Costo adicional de protección <b>{money(estimate.difference)}</b>
+                    </span>
+                    <span>
+                      Aportación de Rednorte <b>−{money(estimate.difference)}</b>
+                    </span>
+                    <span>
+                      Costo adicional para ti <b>$0</b>
+                    </span>
                   </div>
                 </>
               ) : (
@@ -239,32 +248,38 @@ export default function Experiencia({ children, preview }) {
             </div>
           </div>
           <button className={s.cta} type="button" onClick={requestReview} aria-haspopup="dialog">
-            Quiero saber si mi propiedad aplica <span aria-hidden="true">→</span>
+            Solicitar evaluación <span aria-hidden="true">→</span>
           </button>
           <p className={s.note}>
-            Estimación en MXN para el primer contrato de vivienda. Aplica si Rednorte consigue al
-            inquilino, se cierra la renta y Ávalo aprueba la protección.
+            Estimación en MXN. Aplica al primer contrato de vivienda si Rednorte consigue al
+            inquilino y Ávalo aprueba la protección. Al cierre pagas un mes de renta de comisión.
           </p>
         </section>
       </header>
       {children}
       <div className={s.end}>
-        <button type="button" className={s.cta} onClick={requestReview} aria-haspopup="dialog">
-          Solicitar revisión <span aria-hidden="true">→</span>
-        </button>
-        {preview ? (
-          <button type="button" className={s.whatsapp} onClick={() => setDemoWA(true)}>
-            Prefiero hablar por WhatsApp ↗
+        <div className={s.closing}>
+          <h2>¿Rentamos tu propiedad?</h2>
+          <p>Revisemos el precio y las condiciones de tu vivienda.</p>
+        </div>
+        <div className={s.actions}>
+          <button type="button" className={s.cta} onClick={requestReview} aria-haspopup="dialog">
+            Solicitar evaluación <span aria-hidden="true">→</span>
           </button>
-        ) : (
-          <WhatsAppGateButton
-            className={s.whatsapp}
-            source="Renta Protegida"
-            message="Hola, quiero rentar mi vivienda con Rednorte y conocer Renta Protegida."
-          >
-            Prefiero hablar por WhatsApp ↗
-          </WhatsAppGateButton>
-        )}
+          {preview ? (
+            <button type="button" className={s.whatsapp} onClick={() => setDemoWA(true)}>
+              Hablar por WhatsApp ↗︎
+            </button>
+          ) : (
+            <WhatsAppGateButton
+              className={s.whatsapp}
+              source="Renta Protegida"
+              message="Hola, quiero rentar mi vivienda con Rednorte y conocer Renta Protegida."
+            >
+              Hablar por WhatsApp ↗︎
+            </WhatsAppGateButton>
+          )}
+        </div>
         {preview && demoWA && (
           <p className={s.demo} role="status">
             Vista previa. No se abrió WhatsApp ni se enviaron mensajes.
