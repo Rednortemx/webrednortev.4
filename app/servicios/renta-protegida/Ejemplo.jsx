@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
 import HoneypotField from '@/components/HoneypotField';
 import WhatsAppGateButton from '@/components/WhatsAppGateButton';
@@ -10,76 +9,6 @@ import { money, monthlyCents, illustration } from './calculo.mjs';
 import s from './protegida.module.css';
 
 const submitLead = createLeadSubmitter('rentar');
-// Fotografías editoriales de NocNok. No se anuncia disponibilidad.
-const photos = [
-  [
-    'https://s3.amazonaws.com/nocnok-img/pp-261209150701-89693cfb7ea147ff8fd2bd7a138e6797l.webp',
-    'Sala con ventanales y vista a la ciudad',
-    'Haciendas de la Sierra',
-  ],
-  [
-    'https://s3.amazonaws.com/nocnok-img/pp-261120163140-eef1ed75e2194beb998f39acc3871240l.webp',
-    'Estancia con detalles en madera',
-    'Lomas del Campestre',
-  ],
-  [
-    'https://s3.amazonaws.com/nocnok-img/pp-261124101420-fbd485f1d81f48be8950e5662486d8c4l.webp',
-    'Comedor y cocina con barra',
-    'Haciendas de la Sierra',
-  ],
-];
-
-function Portfolio() {
-  const [active, setActive] = useState(0);
-  const [lost, setLost] = useState([]);
-  const choices = photos.filter(([url]) => !lost.includes(url));
-  const index = active % (choices.length || 1);
-  if (!choices.length) return <div className={s.fallback}>Rednorte Inmobiliaria · Nuevo León</div>;
-  const [url, alt, location] = choices[index];
-  return (
-    <figure className={s.gallery}>
-      <Image
-        key={url}
-        src={url}
-        alt={alt}
-        fill
-        sizes="(max-width: 760px) 100vw, 53vw"
-        priority={index === 0}
-        onError={() => setLost((old) => [...old, url])}
-      />
-      <figcaption>
-        <div aria-live="polite">
-          <span>{location}</span>San Pedro Garza García
-        </div>
-        {choices.length > 1 && (
-          <div className={s.arrows}>
-            {[-1, 1].map((step) => (
-              <button
-                type="button"
-                key={step}
-                aria-label={step === 1 ? 'Foto siguiente' : 'Foto anterior'}
-                onClick={() => setActive((index + step + choices.length) % choices.length)}
-              >
-                <svg
-                  width="21"
-                  height="21"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  aria-hidden="true"
-                >
-                  <path d={step === 1 ? 'M4 12H20M13 5L20 12L13 19' : 'M20 12H4M11 5L4 12L11 19'} />
-                </svg>
-              </button>
-            ))}
-          </div>
-        )}
-      </figcaption>
-    </figure>
-  );
-}
-
 function RentInput({ id, label, raw, setRaw }) {
   return (
     <label className={s.rentInput}>
@@ -98,7 +27,7 @@ function RentInput({ id, label, raw, setRaw }) {
           onChange={(e) => setRaw(e.target.value)}
           onBlur={() => {
             const cents = monthlyCents(raw);
-            if (cents) setRaw(money(cents).replace('$', ''));
+            if (cents && money(cents).slice(1) !== raw) setRaw(money(cents).slice(1));
           }}
         />{' '}
         <small>MXN</small>
@@ -110,7 +39,6 @@ function RentInput({ id, label, raw, setRaw }) {
 function Form({ raw, setRaw, formRef, preview }) {
   const sending = useRef(false);
   const [status, setStatus] = useState('');
-  const [demoWA, setDemoWA] = useState(false);
   const [error, setError] = useState('');
   async function handleSubmit(event) {
     event.preventDefault();
@@ -164,35 +92,21 @@ function Form({ raw, setRaw, formRef, preview }) {
   }
 
   return (
-    <section ref={formRef} id="solicitud" className={s.contact}>
-      <div>
-        <p className={s.eyebrow}>Hablemos de tu propiedad</p>
-        <h2>¿La rentamos juntos?</h2>
-        <p>
-          Te contactaremos para revisar el precio, confirmar si tu vivienda participa y acordar los
-          siguientes pasos.
-        </p>
-        {preview ? (
-          <>
-            <button type="button" className={s.whatsapp} onClick={() => setDemoWA(true)}>
-              Prefiero hablar por WhatsApp ↗
-            </button>
-            <p className={s.demo} aria-live="polite">
-              {demoWA
-                ? 'Aquí se abriría la opción de contacto por WhatsApp. No se ha enviado nada.'
-                : 'Vista previa · Envíos desactivados.'}
-            </p>
-          </>
-        ) : (
-          <WhatsAppGateButton
-            className={s.whatsapp}
-            source="Renta Protegida"
-            message="Hola, quiero rentar mi vivienda con Rednorte y conocer Renta Protegida."
-          >
-            Prefiero hablar por WhatsApp ↗
-          </WhatsAppGateButton>
-        )}
-      </div>
+    <dialog ref={formRef} className={s.contact} aria-labelledby="titulo-solicitud">
+      <button
+        type="button"
+        className={s.close}
+        onClick={() => formRef.current.close()}
+        aria-label="Cerrar formulario"
+      >
+        ×
+      </button>
+      <p className={s.eyebrow}>Renta Protegida</p>
+      <h2 id="titulo-solicitud">¿Tu propiedad aplica?</h2>
+      {status !== 'done' && (
+        <p>Te contactaremos para revisar la renta y confirmar si tu vivienda participa.</p>
+      )}
+      {preview && status !== 'done' && <p className={s.demo}>Vista previa · Envíos desactivados</p>}
       {status === 'done' ? (
         <div className={s.thanks} role="status">
           <h3>{preview ? 'Simulación completada.' : 'Recibimos tu solicitud.'}</h3>
@@ -218,7 +132,12 @@ function Form({ raw, setRaw, formRef, preview }) {
               Municipio o colonia
               <input name="zone" minLength={2} maxLength={100} required />
             </label>
-            <RentInput label="Renta mensual (opcional)" id="renta-solicitud" raw={raw} setRaw={setRaw} />
+            <RentInput
+              label="Renta mensual (opcional)"
+              id="renta-solicitud"
+              raw={raw}
+              setRaw={setRaw}
+            />
             <label className={s.privacy}>
               <input type="checkbox" name="privacy" required />
               <span>
@@ -237,108 +156,122 @@ function Form({ raw, setRaw, formRef, preview }) {
           </fieldset>
         </form>
       )}
-    </section>
+    </dialog>
   );
 }
 
 export default function Experiencia({ children, preview }) {
   const [amount, setAmount] = useState(null);
-  const [dock, setDock] = useState(false);
-  const heroRef = useRef(null),
-    formRef = useRef(null);
-  const example = amount === null;
+  const [demoWA, setDemoWA] = useState(false);
+  const formRef = useRef(null);
   const raw = amount ?? '25,000';
   const cents = monthlyCents(raw);
   const estimate = illustration(cents);
-  useEffect(() => {
-    function update() {
-      setDock(
-        heroRef.current.getBoundingClientRect().bottom < 72 &&
-          formRef.current.getBoundingClientRect().top > window.innerHeight,
-      );
-    }
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, []);
+  function requestReview() {
+    formRef.current.showModal();
+    formRef.current.scrollTop = 0;
+  }
+
   return (
     <>
-      <header className={s.hero} ref={heroRef}>
+      <header className={s.hero}>
         <div className={s.intro}>
-          <p className={s.eyebrow}>Renta protegida · Nuevo León</p>
+          <p className={s.eyebrow}>Renta Protegida · Nuevo León</p>
           <h1>
-            Encontramos al inquilino.
-            <br />
-            <em>Protegemos tu renta.</em>
+            Renta tu propiedad <em>con hasta 4 meses de protección.</em>
           </h1>
-          <p>
-            Promovemos tu casa o departamento. Si el inquilino deja de pagar, Ávalo puede cubrir{' '}
-            <b>hasta 4 rentas vencidas.</b>
-          </p>
-          <p>
-            <b>Rednorte paga el costo adicional</b> de la protección del primer contrato si conseguimos
-            al inquilino y Ávalo lo aprueba.
+          <p className={s.lead}>
+            Promovemos tu vivienda y buscamos inquilino. Si deja de pagar, Ávalo puede cubrir hasta
+            cuatro rentas vencidas. <b>Rednorte paga el costo adicional de la protección.</b>
           </p>
           <div className={s.links}>
-            <a className={s.cta} href="#solicitud">
-              Quiero rentar mi propiedad <span aria-hidden="true">→</span>
-            </a>
-            <a className={s.more} href="#calcular">
-              Calcular protección ↓
-            </a>
+            <span>
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M2 10l5 5L18 4" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+              Sin exclusiva obligatoria
+            </span>
+            <a href="#condiciones">Ver condiciones ↓</a>
           </div>
-          <small>
-            Sin exclusiva obligatoria · <a href="#condiciones">Costos y condiciones</a>
-          </small>
         </div>
-        <Portfolio />
-      </header>
-      <section className={s.calc} id="calcular" aria-label="Calculadora de Renta Protegida">
-        <div>
-          <p className={s.eyebrow}>{example ? 'Ejemplo editable' : 'Tu cálculo'}</p>
-          <RentInput id="mensualidad" label="¿Cuánto pides al mes?" raw={raw} setRaw={setAmount} />
-        </div>
-        <div className={s.output} aria-live="polite" aria-atomic="true">
-          {estimate ? (
-            <>
-              <div>
-                <span>Protección de hasta</span>
-                <strong>{money(estimate.maximum)}</strong>
-                <small>Por cuatro rentas vencidas</small>
-              </div>
-              <div>
-                <span>Rednorte aporta</span>
-                <strong>{money(estimate.difference)}</strong>
-                <small>Tú pagas $0 por la diferencia</small>
-              </div>
-            </>
-          ) : (
-            <p>
-              {cents
-                ? 'Revisemos tu caso. Podemos orientarte sobre la renta y las opciones de Ávalo sin asumir que aplica el beneficio.'
-                : 'Escribe una renta mensual en pesos. Usa punto para los centavos.'}
-            </p>
-          )}
-        </div>
-        <div className={s.calcFooter}>
-          <p>
-            Estimación en MXN. Ávalo paga a mes vencido según el contrato. Comisión inmobiliaria al
-            cierre: un mes de renta.
+        <section className={s.calc} aria-label="Calculadora de Renta Protegida">
+          <div className={s.calcHead}>
+            <p>Tu renta mensual</p>
+            <small>{amount === null ? 'Ejemplo editable' : 'Tu cálculo'}</small>
+          </div>
+          <RentInput id="mensualidad" label="Renta mensual en pesos" raw={raw} setRaw={setAmount} />
+          <div className={s.result}>
+            <svg
+              className={s.skyline}
+              preserveAspectRatio="xMaxYMax meet"
+              viewBox="0 0 250 146"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <path
+                  id="sierra-rp"
+                  d="M0 138 L27 126 39 122 51 110 58 111 70 98 75 97 84 79 91 75 99 57 106 48 110 46 118 30 125 27 132 12 138 21 145 38 150 42 157 58 163 61 171 60 176 56 181 55 193 33 197 19 202 13 208 26 220 35 227 49 232 51 239 62 252 69"
+                />
+              </defs>
+              {Array.from({ length: 16 }, (_, i) => (
+                <use key={i} href="#sierra-rp" transform={`translate(${i * 1.35} ${i * 6})`} />
+              ))}
+            </svg>
+            <div className={s.output} aria-live="polite" aria-atomic="true">
+              {estimate ? (
+                <>
+                  <span>Protección de hasta</span>
+                  <strong className={money(estimate.maximum).length > 10 ? s.long : undefined}>
+                    {money(estimate.maximum)}
+                  </strong>
+                  <div className={s.extra}>
+                    Rednorte aporta <b>{money(estimate.difference)}</b> por la protección adicional.
+                  </div>
+                </>
+              ) : (
+                <p>
+                  {cents
+                    ? 'Revisemos tu caso para conocer las opciones disponibles con Ávalo.'
+                    : 'Escribe una renta mensual en pesos. Usa punto para los centavos.'}
+                </p>
+              )}
+            </div>
+          </div>
+          <button className={s.cta} type="button" onClick={requestReview} aria-haspopup="dialog">
+            Quiero saber si mi propiedad aplica <span aria-hidden="true">→</span>
+          </button>
+          <p className={s.note}>
+            Estimación en MXN para el primer contrato de vivienda. Aplica si Rednorte consigue al
+            inquilino, se cierra la renta y Ávalo aprueba la protección.
           </p>
-          <a href="#solicitud">Revisar mi propiedad →</a>
-        </div>
-      </section>
+        </section>
+      </header>
       {children}
+      <div className={s.end}>
+        <button type="button" className={s.cta} onClick={requestReview} aria-haspopup="dialog">
+          Solicitar revisión <span aria-hidden="true">→</span>
+        </button>
+        {preview ? (
+          <button type="button" className={s.whatsapp} onClick={() => setDemoWA(true)}>
+            Prefiero hablar por WhatsApp ↗
+          </button>
+        ) : (
+          <WhatsAppGateButton
+            className={s.whatsapp}
+            source="Renta Protegida"
+            message="Hola, quiero rentar mi vivienda con Rednorte y conocer Renta Protegida."
+          >
+            Prefiero hablar por WhatsApp ↗
+          </WhatsAppGateButton>
+        )}
+        {preview && demoWA && (
+          <p className={s.demo} role="status">
+            Vista previa. No se abrió WhatsApp ni se enviaron mensajes.
+          </p>
+        )}
+      </div>
       <Form raw={amount ?? ''} setRaw={setAmount} formRef={formRef} preview={preview} />
-      {dock && (
-        <a className={s.dock} href="#solicitud">
-          Quiero rentar mi propiedad →
-        </a>
-      )}
     </>
   );
 }
