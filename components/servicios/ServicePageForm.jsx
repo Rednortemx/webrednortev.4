@@ -22,6 +22,7 @@ export default function ServicePageForm({ formClass, tipo, telefono = SITE_CONTA
     if (listoRef.current) return;
     const form = document.querySelector('.' + formClass);
     if (!form) return;
+    form.setAttribute('data-clarity-mask', 'true');
     listoRef.current = true;
 
     const honeypot = document.createElement('input');

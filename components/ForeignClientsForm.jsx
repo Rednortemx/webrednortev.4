@@ -152,7 +152,7 @@ export default function ForeignClientsForm() {
   };
 
   return (
-    <form
+    <form data-clarity-mask="true"
       className="foreign-lead-form"
       onSubmit={handleSubmit}
       data-event="foreign_clients_form_start"

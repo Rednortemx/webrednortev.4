@@ -54,7 +54,7 @@ export default function CareersForm() {
   }
 
   return (
-    <form className="quick-form careers-form" onSubmit={submit}>
+    <form data-clarity-mask="true" className="quick-form careers-form" onSubmit={submit}>
       <HoneypotField />
       <div className="quick-form-grid">
         <label>

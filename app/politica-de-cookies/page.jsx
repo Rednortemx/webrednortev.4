@@ -14,7 +14,7 @@ export default function PoliticaCookiesPage() {
       <Breadcrumb items={[{ label: 'Política de cookies y tecnologías' }]} />
       <div className="legal-page">
         <h1>Política de Cookies y Tecnologías</h1>
-        <p className="legal-date">Última actualización: 14 de septiembre de 2026</p>
+        <p className="legal-date">Última actualización: 17 de diciembre de 2026</p>
 
         <div className="legal-section">
           <p>Esta Política explica las tecnologías que utiliza rednorte.mx, operado por Red de Administración y Compraventa, S.A. de C.V., bajo el nombre comercial Rednorte Inmobiliaria, y los controles disponibles para cada visitante.</p>
@@ -25,8 +25,8 @@ export default function PoliticaCookiesPage() {
           <h2>I. Elección del visitante</h2>
           <p>En la primera visita se muestran dos opciones con el mismo nivel de acceso:</p>
           <ul>
-            <li><strong>Solo necesarias:</strong> mantiene desactivados Vercel Web Analytics, Google Maps incrustado y las reseñas cargadas mediante Trustindex.</li>
-            <li><strong>Permitir opcionales:</strong> permite la medición estadística y la carga de dichos contenidos externos.</li>
+            <li><strong>Solo necesarias:</strong> mantiene desactivados Vercel Web Analytics, Microsoft Clarity, Google Maps incrustado y las reseñas cargadas mediante Trustindex.</li>
+            <li><strong>Permitir opcionales:</strong> permite la medición estadística, los mapas de calor, las grabaciones de sesión y la carga de dichos contenidos externos.</li>
           </ul>
           <p>No se activan tecnologías opcionales por el simple hecho de continuar navegando. La elección puede modificarse en cualquier momento.</p>
           <CookiePrefsLink className="legal-preferences-button" appearance="button" />
@@ -51,6 +51,12 @@ export default function PoliticaCookiesPage() {
                   <td>Opcional</td>
                 </tr>
                 <tr>
+                  <td>Microsoft Clarity</td>
+                  <td>Microsoft</td>
+                  <td>Analizar la navegación mediante mapas de calor y reproducciones de sesión. Usa cookies de analítica como <code>_clck</code> y <code>_clsk</code>.</td>
+                  <td>Opcional</td>
+                </tr>
+                <tr>
                   <td>Mapa incrustado</td>
                   <td>Google Maps</td>
                   <td>Mostrar la oficina o la ubicación aproximada de una propiedad.</td>
@@ -69,20 +75,22 @@ export default function PoliticaCookiesPage() {
 
         <div className="legal-section">
           <h2>III. Analítica</h2>
-          <p>Con permiso para analítica también contamos envíos confirmados por el servidor, clics de salida a WhatsApp, búsquedas, aplicación de filtros e inicio y finalización de herramientas. Los eventos incluyen únicamente etiquetas predefinidas de acción y origen; no incluyen respuestas, resultados de valuación, nombres, teléfonos, correos ni mensajes. Un clic hacia WhatsApp no confirma el envío de un mensaje y una solicitud de cita no confirma su aceptación por el asesor. Las estadísticas solo representan a quienes permiten la medición.</p>
+          <p>Con permiso para analítica también contamos en Vercel envíos confirmados por el servidor, clics de salida a WhatsApp, búsquedas, aplicación de filtros e inicio y finalización de herramientas. Los eventos incluyen únicamente etiquetas predefinidas de acción y origen; no incluyen respuestas, resultados de valuación, nombres, teléfonos, correos ni mensajes. Un clic hacia WhatsApp no confirma el envío de un mensaje y una solicitud de cita no confirma su aceptación por el asesor. Las estadísticas solo representan a quienes permiten la medición.</p>
           <p>Vercel Web Analytics no utiliza cookies de terceros. De acuerdo con la documentación del proveedor, genera estadísticas anónimas y agregadas; la identificación temporal del visitante se basa en un hash derivado de la solicitud y la sesión se descarta después de 24 horas.</p>
           <p>Puede procesar fecha y hora, ruta visitada, página de procedencia, ubicación geográfica aproximada, sistema operativo, navegador y tipo de dispositivo. Rednorte no envía datos de formularios como nombre, teléfono, correo electrónico o mensajes a esta herramienta.</p>
+          <p>Con tu permiso, Rednorte y Microsoft Clarity analizan las direcciones visitadas, clics, desplazamientos y características del dispositivo para detectar dificultades de navegación y mejorar el sitio. Las reproducciones enmascaran los campos de los formularios. Rednorte solicita a Clarity que no permita almacenamiento publicitario. Más información en la <a href="https://privacy.microsoft.com/es-mx/privacystatement">Declaración de privacidad de Microsoft</a>.</p>
         </div>
 
         <div className="legal-section">
           <h2>IV. Contenido externo</h2>
+          <p>Permitir un mapa o las reseñas desde su propio botón solo carga ese contenido en la vista actual. No activa la analítica.</p>
           <p>Los mapas y las reseñas permanecen sustituidos por un aviso local hasta que el visitante permita los servicios opcionales. También es posible abrir Google Maps o consultar Google mediante un enlace externo; en ese caso aplican directamente las políticas del proveedor.</p>
           <p>Una vez permitido el contenido externo, Google o Trustindex pueden recibir información técnica de la conexión y utilizar sus propias tecnologías conforme a sus políticas.</p>
         </div>
 
         <div className="legal-section">
           <h2>V. Tecnologías no activas</h2>
-          <p>Actualmente rednorte.mx no integra píxeles publicitarios, remarketing, Meta Pixel, Google Analytics, Microsoft Clarity ni cookies publicitarias propias. Si se incorpora alguna de estas herramientas, se actualizará este inventario y se solicitará la elección correspondiente antes de activarla.</p>
+          <p>Actualmente rednorte.mx no integra píxeles publicitarios, remarketing, Meta Pixel, Google Analytics ni cookies publicitarias propias. Si se incorpora alguna de estas herramientas, se actualizará este inventario y se solicitará la elección correspondiente antes de activarla.</p>
         </div>
 
         <div className="legal-section">

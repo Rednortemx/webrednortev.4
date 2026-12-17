@@ -72,7 +72,7 @@ export default function CitaSection({ property, advisor }) {
         <p className="section-sub" style={{ margin: '0 auto' }}>Elige la fecha y hora que mejor te convenga. El asesor recibirá tu solicitud por WhatsApp y confirmará en breve.</p>
       </div>
       <div className="cita-grid-inner">
-        <div className="form-card">
+        <div data-clarity-mask="true" className="form-card">
           <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--negro)', marginBottom: '1.5rem' }}>Datos de contacto</h3>
           <div className="form-row">
             <div className="form-group"><label htmlFor="cita-nombre">Nombre completo *</label><input id="cita-nombre" type="text" autoComplete="name" required placeholder="Tu nombre completo" value={nombre} onChange={(e) => setNombre(e.target.value)} /></div>

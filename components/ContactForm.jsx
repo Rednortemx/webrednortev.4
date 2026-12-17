@@ -93,7 +93,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="form-card">
+    <div data-clarity-mask="true" className="form-card">
       <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--gris-medio)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.75rem' }}>Motivo de contacto</h3>
       <div className="motivos">
         {MOTIVOS.map((m) => (

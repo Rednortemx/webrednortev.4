@@ -135,7 +135,7 @@ export default function BuyPropertyForm() {
   };
 
   return (
-    <form className="buy-lead-form" onSubmit={handleSubmit} data-event="buy_property_form_start">
+    <form data-clarity-mask="true" className="buy-lead-form" onSubmit={handleSubmit} data-event="buy_property_form_start">
       <HoneypotField />
       <div className="buy-form-fields">
         <label className="buy-form-full">

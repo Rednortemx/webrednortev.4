@@ -153,7 +153,7 @@ export default function SellPropertyForm() {
   };
 
   return (
-    <form className="sell-lead-form" onSubmit={handleSubmit} data-event="sell_property_form_start">
+    <form data-clarity-mask="true" className="sell-lead-form" onSubmit={handleSubmit} data-event="sell_property_form_start">
       <HoneypotField />
       <div className="sell-form-fields">
         <label>

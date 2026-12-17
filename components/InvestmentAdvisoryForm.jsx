@@ -165,7 +165,7 @@ export default function InvestmentAdvisoryForm() {
   };
 
   return (
-    <form className="invest-lead-form" onSubmit={handleSubmit} data-event="investment_form_start">
+    <form data-clarity-mask="true" className="invest-lead-form" onSubmit={handleSubmit} data-event="investment_form_start">
       <HoneypotField />
       <div className="invest-form-fields">
         <label className="invest-form-full">
