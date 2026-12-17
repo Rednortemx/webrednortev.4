@@ -135,7 +135,7 @@ export default function GlobalModals() {
         </div>
       </div>
 
-      <div className={`modal-overlay${open.whatsappGateModal ? ' open' : ''}`} id="whatsappGateModal" onClick={onOverlayClick('whatsappGateModal')} aria-hidden={!open.whatsappGateModal}>
+      <div data-clarity-mask="true" className={`modal-overlay${open.whatsappGateModal ? ' open' : ''}`} id="whatsappGateModal" onClick={onOverlayClick('whatsappGateModal')} aria-hidden={!open.whatsappGateModal}>
         <div className="modal-box" style={{ textAlign: 'left', position: 'relative' }} role="dialog" aria-modal="true" aria-labelledby="whatsapp-modal-title" aria-describedby="whatsapp-modal-description">
           <button className="modal-close-x" type="button" onClick={() => close('whatsappGateModal')} aria-label="Cerrar">×</button>
           <h3 id="whatsapp-modal-title" style={{ textAlign: 'center' }}>Antes de continuar a WhatsApp</h3>

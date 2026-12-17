@@ -51,5 +51,5 @@ export default function ValuacionTool() {
     };
   }, []);
 
-  return <div dangerouslySetInnerHTML={{ __html: integratedShellHtml }} />;
+  return <div data-clarity-mask="true" dangerouslySetInnerHTML={{ __html: integratedShellHtml }} />;
 }

@@ -160,7 +160,7 @@ export default function MasterBrokerForm() {
   };
 
   return (
-    <form
+    <form data-clarity-mask="true"
       className="master-lead-form"
       onSubmit={handleSubmit}
       data-event="master_broker_form_start"

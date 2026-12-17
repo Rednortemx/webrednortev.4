@@ -134,7 +134,7 @@ export default function RentPropertyForm() {
   };
 
   return (
-    <form className="rent-lead-form" onSubmit={handleSubmit} data-event="rent_property_form_start">
+    <form data-clarity-mask="true" className="rent-lead-form" onSubmit={handleSubmit} data-event="rent_property_form_start">
       <HoneypotField />
       <div className="rent-form-fields">
         <label className="rent-form-full">

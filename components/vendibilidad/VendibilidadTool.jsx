@@ -35,6 +35,7 @@ export default function VendibilidadTool() {
     <div
       ref={containerRef}
       data-vendibilidad-root
+      data-clarity-mask="true"
       dangerouslySetInnerHTML={{ __html: integratedShellHtml }}
     />
   );

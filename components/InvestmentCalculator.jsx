@@ -78,7 +78,7 @@ export default function InvestmentCalculator() {
   };
 
   return (
-    <div className="invest-calculator-card" data-event="investment_calculator_start">
+    <div className="invest-calculator-card" data-event="investment_calculator_start" data-clarity-mask="true">
       <div className="invest-calculator-fields">
         <label>
           <span>Precio de adquisición *</span>

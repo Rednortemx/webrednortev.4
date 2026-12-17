@@ -42,8 +42,9 @@ export default function CookieBanner() {
   return (
     <div className="cookie-banner" id="cookieBanner" role="dialog" aria-label="Preferencias de privacidad">
       <p>
-        Usamos almacenamiento local necesario para recordar tu elección. Con tu permiso activamos
-        analítica y contenido externo de Google Maps y Trustindex. Consulta nuestra{' '}
+        Guardamos tu elección en este navegador. Si permites las opcionales, activamos Vercel Analytics,
+        Google Maps y Trustindex. También compartimos clics y desplazamientos con Microsoft Clarity
+        para mejorar el sitio mediante mapas de calor y grabaciones de sesión. Consulta nuestra{' '}
         <Link href="/politica-de-cookies">Política de Cookies y Tecnologías</Link>.
       </p>
       <div className="cookie-actions">
