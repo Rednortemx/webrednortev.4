@@ -44,6 +44,7 @@ for (const [name, photo] of [
   ['Enereo Cantu', '/equipo/enereo-cantu.jpg'],
   ['Mateo Clouthier', '/equipo/mateo-clouthier.jpg'],
   ['Dayana Delgado', '/equipo/dayana-delgado.jpg'],
+  ['Edward Garcia', '/equipo/edward-garcia.jpg'],
 ]) {
   test(`${name} conserva su tarjeta y el encuadre aprobado de 1200 px`, async () => {
     const matches = advisors.filter((advisor) => advisor.name === name);
