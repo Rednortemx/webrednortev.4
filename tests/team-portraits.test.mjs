@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { advisors } from '../lib/teamDirectory.js';
+import { advisors, coordinator } from '../lib/teamDirectory.js';
 
 const portraits = new Map([
   ['Diana Avila', '/equipo/diana-avila.jpg'],
@@ -25,6 +25,16 @@ function jpegDimensions(data) {
   }
   throw new Error('Faltan dimensiones JPEG');
 }
+
+test('Stephanie Lara conserva su tarjeta de coordinación y su retrato de 1200 px', async () => {
+  assert.equal(coordinator.name, 'Stephanie Lara');
+  assert.equal(coordinator.role, 'Coordinadora de Operaciones');
+  assert.equal(coordinator.phone, '8135806173');
+  assert.equal(coordinator.photo, '/equipo/stephanie-lara.jpg');
+  assert.equal(advisors.some(({ photo }) => photo === coordinator.photo), false);
+  const data = await readFile(new URL('../public' + coordinator.photo, import.meta.url));
+  assert.deepEqual(jpegDimensions(data), { width: 1200, height: 1200 });
+});
 
 test('asocia cada retrato a una sola tarjeta sin crear perfiles', async () => {
   assert.equal(advisors.length, 30);
