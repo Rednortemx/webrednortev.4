@@ -17,6 +17,7 @@ test('el directorio contiene 30 asesores con contactos válidos y sin duplicados
     name: 'Stephanie Lara',
     role: 'Coordinadora de Operaciones',
     phone: '8135806173',
+    photo: '/equipo/stephanie-lara.jpg',
   });
 });
 
